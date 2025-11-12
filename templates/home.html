@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Fire Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        input { margin: 10px 0; padding: 8px; width: 100%; }
+        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        .result { margin-top: 20px; padding: 15px; background-color: #e7f3e7; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Algerian Forest Fire Prediction</h1>
+    
+    <form method="POST">
+        <label>Temperature (°C):</label>
+        <input type="number" step="0.01" name="Temperature" required>
+        
+        <label>Relative Humidity (%):</label>
+        <input type="number" step="0.01" name="RH" required>
+        
+        <label>Wind Speed (km/h):</label>
+        <input type="number" step="0.01" name="Ws" required>
+        
+        <label>Rain (mm):</label>
+        <input type="number" step="0.01" name="Rain" required>
+        
+        <label>FFMC Index:</label>
+        <input type="number" step="0.01" name="FFMC" required>
+        
+        <label>DMC Index:</label>
+        <input type="number" step="0.01" name="DMC" required>
+        
+        <label>ISI Index:</label>
+        <input type="number" step="0.01" name="ISI" required>
+        
+        <label>Classes (0 or 1):</label>
+        <input type="number" step="1" name="Classes" required>
+        
+        <label>Region (0 or 1):</label>
+        <input type="number" step="1" name="Region" required>
+        
+        <button type="submit">Predict Fire Weather Index (FWI)</button>
+    </form>
+    
+    {% if result %}
+    <div class="result">
+        <h2>Prediction Result</h2>
+        <p><strong>Fire Weather Index (FWI):</strong> {{ result }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
